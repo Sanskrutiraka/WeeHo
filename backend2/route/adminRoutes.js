@@ -5,8 +5,8 @@ const router = express.Router();
 
 router.post("/register", registerAdmin);
 router.post("/login", loginAdmin);
-router.post("/eventStatus", updateEventStatus);
-router.post("/performerStatus", updatePerformerStatus);
+router.patch("/eventStatus/:id", updateEventStatus);
+router.patch("/performerStatus/:id", updatePerformerStatus);
 router.post("/sendOtp", sendOtp);
 router.post("/resendOtp", resendOtp);
 

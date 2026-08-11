@@ -11,7 +11,6 @@ const AdminDashboard = () => {
   return (
     <div className="admin-dashboard">
 
-      {/* Top Right Button */}
       <div className="top-actions">
         {admin ? (
           <button

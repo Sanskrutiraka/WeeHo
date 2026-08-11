@@ -61,12 +61,13 @@ const EventRequests = () => {
 
         try {
 
-            await axios.put(
-                `http://localhost:5000/admin/updateEventStatus/${id}`,
+            await axios.patch(
+                `http://localhost:5000/admin/eventStatus/${id}`,
                 {
-                    status: "CONFIRMED"
+                    status: "APPROVED"
                 }
             );
+            alert('Event request has been confirmed')
 
             fetchEvents();
 
@@ -81,13 +82,13 @@ const EventRequests = () => {
 
         try {
 
-            await axios.put(
-                `http://localhost:5000/admin/updateEventStatus/${id}`,
+            await axios.patch(
+                `http://localhost:5000/admin/eventStatus/${id}`,
                 {
-                    status: "CANCELLED"
+                    status: "REJECTED"
                 }
             );
-
+            alert('Event request has been cancelled')
             fetchEvents();
 
         }
@@ -97,185 +98,219 @@ const EventRequests = () => {
 
     };
 
-    return (
+return (
+    <div className="event-page">
 
-        <div className="event-page">
+        <h1 className="page-title">
+            EVENT REQUESTS
+        </h1>
 
-            <h1 className="page-title">
-                EVENT REQUESTS
-            </h1>
+        <p className="page-subtitle">
+            Review and manage event requests submitted by organizers.
+        </p>
 
-            <p className="page-subtitle">
-                Review and manage event requests submitted by organizers.
-            </p>
+        {/* Filter Bar */}
 
-            {/* Filter Bar */}
+        <div className="filter-bar">
 
-            <div className="filter-bar">
+            <input
+                type="text"
+                placeholder="Search organization..."
+                value={search}
+                onChange={(e) => {
+                    setSearch(e.target.value);
+                    setPage(1);
+                }}
+            />
 
-                <input
-                    type="text"
-                    placeholder="Search organization..."
-                    value={search}
-                    onChange={(e) => {
+            <select
+                value={status}
+                onChange={(e) => {
+                    setStatus(e.target.value);
+                    setPage(1);
+                }}
+            >
+                <option value="ALL">All Status</option>
+                <option value="PENDING">Pending</option>
+                <option value="CONFIRMED">Confirmed</option>
+                <option value="CANCELLED">Cancelled</option>
+            </select>
 
-                        setSearch(e.target.value);
-                        setPage(1);
+            <select
+                value={sort}
+                onChange={(e) => {
+                    setSort(e.target.value);
+                    setPage(1);
+                }}
+            >
+                <option value="NEWEST">Newest First</option>
+                <option value="OLDEST">Oldest First</option>
+                <option value="AZ">Organization A-Z</option>
+            </select>
 
-                    }}
-                />
+        </div>
 
-                <select
-                    value={status}
-                    onChange={(e) => {
+        {/* Cards */}
 
-                        setStatus(e.target.value);
-                        setPage(1);
+        {
+            loading ? (
 
-                    }}
-                >
-                    <option value="ALL">All Status</option>
-                    <option value="PENDING">Pending</option>
-                    <option value="CONFIRMED">Confirmed</option>
-                    <option value="CANCELLED">Cancelled</option>
-                </select>
+                <div className="empty-state">
+                    Loading Requests...
+                </div>
 
-                <select
-                    value={sort}
-                    onChange={(e) => {
+            ) : events.length === 0 ? (
 
-                        setSort(e.target.value);
-                        setPage(1);
+                <div className="empty-state">
+                    No Requests Found
+                </div>
 
-                    }}
-                >
-                    <option value="NEWEST">Newest First</option>
-                    <option value="OLDEST">Oldest First</option>
-                    <option value="AZ">Organization A-Z</option>
-                </select>
+            ) : (
 
-            </div>
+                <div className="event-list">
 
-            {/* Cards */}
+                    {
+                        events.map((event) => {
 
-            {
-                loading ?
+                            const isConfirmed =
+                                event.status === "CONFIRMED";
 
-                    <div className="empty-state">
-                        Loading Requests...
-                    </div>
+                            const isCancelled =
+                                event.status === "CANCELLED";
 
-                    :
+                            return (
+                                <div
+                                    className="event-card"
+                                    key={event._id}
+                                >
 
-                    events.length === 0 ?
-
-                        <div className="empty-state">
-                            No Requests Found
-                        </div>
-
-                        :
-
-                        <div className="event-list">
-
-                            {
-
-                                events.map((event) => (
+                                    {/* STATUS */}
 
                                     <div
-                                        className="event-card"
-                                        key={event._id}
+                                        className={`status ${event.status.toLowerCase()}`}
                                     >
+                                        {event.status}
+                                    </div>
 
-                                        <div
-                                            className={`status ${event.status.toLowerCase()}`}
-                                        >
-                                            {event.status}
+
+                                    {/* DETAILS */}
+
+                                    <div className="details">
+
+                                        <div>
+                                            <span>Organization</span>
+                                            <p>{event.organization}</p>
                                         </div>
 
-                                        <div className="details">
-
-                                            <div>
-                                                <span>Organization</span>
-                                                <p>{event.organization}</p>
-                                            </div>
-
-                                            <div>
-                                                <span>Activity</span>
-                                                <p>{event.activityType}</p>
-                                            </div>
-
-                                            <div>
-                                                <span>Event Type</span>
-                                                <p>{event.eventType}</p>
-                                            </div>
-
-                                            <div>
-                                                <span>Audience</span>
-                                                <p>{event.targetAudience}</p>
-                                            </div>
-
-                                            <div>
-                                                <span>Date</span>
-                                                <p>{event.date}</p>
-                                            </div>
-
+                                        <div>
+                                            <span>Email</span>
+                                            <p>{event.email}</p>
                                         </div>
 
-                                        <div className="button-group">
+                                        <div>
+                                            <span>Activity</span>
+                                            <p>{event.activityType}</p>
+                                        </div>
 
-                                            <button
-                                                className="approve-btn"
-                                                onClick={() => approveEvent(event._id)}
-                                            >
-                                                Approve
-                                            </button>
+                                        <div>
+                                            <span>Event Type</span>
+                                            <p>{event.eventType}</p>
+                                        </div>
 
-                                            <button
-                                                className="cancel-btn"
-                                                onClick={() => cancelEvent(event._id)}
-                                            >
-                                                Cancel
-                                            </button>
+                                        <div>
+                                            <span>Audience</span>
+                                            <p>{event.targetAudience}</p>
+                                        </div>
 
+                                        <div>
+                                            <span>Date</span>
+                                            <p>{event.date}</p>
                                         </div>
 
                                     </div>
 
-                                ))
 
-                            }
+                                    {/* BUTTONS */}
 
-                        </div>
+                                  <div className="button-group">
 
-            }
+    {/* APPROVE BUTTON */}
 
-            {/* Pagination */}
+    <button
+        className={
+            event.status === "APPROVED"
+                ? "approve-btn approved"
+                : "approve-btn"
+        }
+        onClick={() => approveEvent(event._id)}
+        disabled={
+            event.status === "APPROVED" ||
+            event.status === "REJECTED"
+        }
+    >
+        {event.status === "APPROVED"
+            ? "✓ Approved"
+            : "Approve"}
+    </button>
 
-            <div className="pagination">
 
-                <button
-                    disabled={page === 1}
-                    onClick={() => setPage(page - 1)}
-                >
-                    Previous
-                </button>
+    {/* CANCEL BUTTON */}
 
-                <span>
-                    Page {page} of {totalPages}
-                </span>
+    <button
+        className={
+            event.status === "REJECTED"
+                ? "cancel-btn cancelled"
+                : "cancel-btn"
+        }
+        onClick={() => cancelEvent(event._id)}
+        disabled={
+            event.status === "APPROVED" ||
+            event.status === "REJECTED"
+        }
+    >
+        {event.status === "REJECTED"
+            ? "✓ Cancelled"
+            : "Cancel"}
+    </button>
 
-                <button
-                    disabled={page === totalPages}
-                    onClick={() => setPage(page + 1)}
-                >
-                    Next
-                </button>
+</div>
 
-            </div>
+                                </div>
+                            );
+                        })
+                    }
+
+                </div>
+            )
+        }
+
+
+        {/* Pagination */}
+
+        <div className="pagination">
+
+            <button
+                disabled={page === 1}
+                onClick={() => setPage(page - 1)}
+            >
+                Previous
+            </button>
+
+            <span>
+                Page {page} of {totalPages}
+            </span>
+
+            <button
+                disabled={page === totalPages}
+                onClick={() => setPage(page + 1)}
+            >
+                Next
+            </button>
 
         </div>
 
-    );
+    </div>
+);
 
 };
 

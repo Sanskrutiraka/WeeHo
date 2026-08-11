@@ -216,3 +216,21 @@
     .page-title{font-size:34px;}
     .event-list{grid-template-columns:1fr;}
 }
+.approve-btn.approved {
+    background-color: #22c55e;
+    color: white;
+    cursor: not-allowed;
+    opacity: 1;
+}
+
+.cancel-btn.cancelled {
+    background-color: #ef4444;
+    color: white;
+    cursor: not-allowed;
+    opacity: 1;
+}
+
+.approve-btn:disabled,
+.cancel-btn:disabled {
+    cursor: not-allowed;
+}

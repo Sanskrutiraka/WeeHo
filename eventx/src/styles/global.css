@@ -59,9 +59,9 @@ img { display: block; max-width: 100%; }
   border-color: var(--color-primary-dark);
 }
 .btn-primary:hover {
-  background-color: var(--color-primary-light);
-  color: #000;
-  border-color: var(--color-primary-light);
+  background-color: #fff;
+  color: #A30E0E;
+  border-color: #fff;
 }
 .btn-outline-white {
   background-color: transparent;

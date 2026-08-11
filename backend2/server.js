@@ -40,8 +40,8 @@ import dotenv from 'dotenv'
 import mongoose from 'mongoose'
 dotenv.config()
 import cors from 'cors'
-import eventConsultation from './controllers/eventRoute.js'
-import eventPerformer from './controllers/performer.js'
+import eventConsultation from './route/eventsRoute.js'
+import performerRoute from './route/performerRoute.js'
 import adminRoutes from "./route/adminRoutes.js"
 
 
@@ -50,7 +50,7 @@ const app = express()
 app.use(express.json())
 app.use(cors())
 app.use('/events',eventConsultation)
-app.use('/performer',eventPerformer)
+app.use('/performer',performerRoute)
 app.use("/admin", adminRoutes);
 
 mongoose.connect(process.env.MONGO_URI)

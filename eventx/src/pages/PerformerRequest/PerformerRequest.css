@@ -1,0 +1,357 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.event-page {
+    min-height: 100vh;
+    padding: 35px 45px;
+    color: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+    background: transparent;
+}
+
+/* =========================
+   PAGE HEADER
+========================= */
+
+.page-title {
+    text-align: center;
+    font-size: 46px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.page-subtitle {
+    text-align: center;
+    margin: 12px 0 30px;
+    color: #cfcfcf;
+    font-size: 17px;
+}
+
+/* =========================
+   FILTER BAR
+========================= */
+
+.filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    margin-bottom: 30px;
+
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+}
+
+.filter-bar input,
+.filter-bar select {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+
+    color: #fff;
+    outline: none;
+
+    padding: 10px 14px;
+    font-size: 14px;
+
+    transition: 0.3s;
+}
+
+.filter-bar input {
+    flex: 1;
+}
+
+.filter-bar input::placeholder {
+    color: #bdbdbd;
+}
+
+.filter-bar input:focus,
+.filter-bar select:focus {
+    border-color: #A30E0E;
+    box-shadow: 0 0 12px rgba(163, 14, 14, 0.25);
+}
+
+.filter-bar option {
+    background: #181818;
+    color: #fff;
+}
+
+/* =========================
+   PERFORMER LIST
+========================= */
+
+.event-list {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(220px, 1fr));
+    gap: 18px;
+}
+
+/* =========================
+   GLASS CARD
+========================= */
+
+.event-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    min-height: 235px;
+    padding: 16px;
+
+    background: rgba(255, 255, 255, 0.08);
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+
+    transition: 0.3s;
+}
+
+.event-card:hover {
+    transform: translateY(-5px);
+
+    border-color: #A30E0E;
+
+    box-shadow:
+        0 0 25px rgba(163, 14, 14, 0.35),
+        0 8px 32px rgba(0, 0, 0, 0.25);
+}
+
+/* =========================
+   STATUS
+========================= */
+
+.status {
+    display: inline-block;
+    width: max-content;
+
+    padding: 5px 12px;
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    margin-bottom: 14px;
+
+    color: #fff;
+}
+
+.pending {
+    background: #d18d00;
+}
+
+.confirmed {
+    background: #198a42;
+}
+
+.cancelled {
+    background: #A30E0E;
+}
+
+/* =========================
+   DETAILS
+========================= */
+
+.details {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+}
+
+.details span {
+    color: #9d9d9d;
+
+    font-size: 10px;
+
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.details p {
+    margin-top: 3px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    color: #fff;
+
+    word-break: break-word;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.button-group {
+    display: flex;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.button-group button {
+    flex: 1;
+
+    padding: 8px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+/* APPROVE */
+
+.approve-btn {
+    border: none;
+
+    background: #A30E0E;
+    color: #fff;
+}
+
+.approve-btn:hover {
+    background: #840b0b;
+
+    box-shadow: 0 0 15px rgba(163, 14, 14, 0.35);
+}
+
+/* CANCEL */
+
+.cancel-btn {
+    background: transparent;
+
+    color: #fff;
+
+    border: 1px solid #A30E0E;
+}
+
+.cancel-btn:hover {
+    background: #A30E0E;
+
+    box-shadow: 0 0 15px rgba(163, 14, 14, 0.35);
+}
+
+/* =========================
+   EMPTY STATE
+========================= */
+
+.empty-state {
+    text-align: center;
+
+    padding: 70px 0;
+
+    font-size: 22px;
+    font-weight: 700;
+
+    color: #d5d5d5;
+}
+
+/* =========================
+   PAGINATION
+========================= */
+
+.pagination {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 22px;
+
+    margin: 45px 0 20px;
+}
+
+.pagination button {
+    background: #A30E0E;
+
+    color: #fff;
+
+    border: none;
+
+    padding: 10px 22px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.pagination button:hover:not(:disabled) {
+    background: #840b0b;
+
+    box-shadow: 0 0 15px rgba(163, 14, 14, 0.35);
+}
+
+.pagination button:disabled {
+    opacity: 0.5;
+
+    cursor: not-allowed;
+}
+
+.pagination span {
+    font-size: 17px;
+    font-weight: 700;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 1600px) {
+
+    .event-list {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+}
+
+@media (max-width: 1300px) {
+
+    .event-list {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+}
+
+@media (max-width: 900px) {
+
+    .filter-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .event-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .event-page {
+        padding: 20px;
+    }
+
+    .page-title {
+        font-size: 34px;
+    }
+
+    .event-list {
+        grid-template-columns: 1fr;
+    }
+
+}

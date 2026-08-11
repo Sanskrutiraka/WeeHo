@@ -3,7 +3,7 @@ import Event from "../models/event.js";
 import Performer from "../models/performer.js";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
-import { sendMail } from "../utils/sendMail.js";
+import { sendConfirmationMail, sendMail } from "../utils/sendMail.js";
 
 const otpStore = new Map();
 
@@ -168,12 +168,13 @@ export const updateEventStatus = async(req,res) => {
                 message: "Event not found."
             });
         }
-
+        await sendConfirmationMail(event.email , status)
         res.status(200).json({
             success: true,
             message: `Event ${status.toLowerCase()} successfully.`,
             event
         });
+
 
     } catch (error) {
         res.status(500).json({
@@ -210,6 +211,7 @@ export const updatePerformerStatus = async(req,res) =>{
             });
         }
 
+        await sendConfirmationMail(performer.email , status)  
         res.status(200).json({
             success: true,
             message: `Performer ${status.toLowerCase()} successfully.`,
